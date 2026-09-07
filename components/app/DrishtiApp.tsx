@@ -77,8 +77,8 @@ function dateInput(date: Date) { return date.toISOString().slice(0, 10); }
 function addMonths(base: string, months: number) { const value = new Date(`${base}T12:00:00Z`); value.setUTCMonth(value.getUTCMonth() + months); return dateInput(value); }
 function profileForPlanet(name: PlanetName) { return grahaProfiles.find((profile) => profile.name === name)!; }
 
-export default function DrishtiApp() {
-  const [section, setSection] = useState<WorkspaceSection>("learn");
+export default function DrishtiApp({ initialSection = "learn" }: { initialSection?: WorkspaceSection } = {}) {
+  const [section, setSection] = useState<WorkspaceSection>(initialSection);
   const [birthDraft, setBirthDraft] = useState<BirthDraft>(defaultBirth);
   const [birth, setBirth] = useState<BirthDraft>(defaultBirth);
   const [settings, setSettings] = useState<CalculationSettings>(initialSettings);

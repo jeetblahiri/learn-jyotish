@@ -11,10 +11,10 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "case-strong-difficult-lord", title: "Powerful but mixed agenda", level: "intermediate", context: "A manager is highly effective under pressure but repeatedly enters demanding institutional conflicts.", birthTimeConfidence: "high",
-    placements: ["Mars exalted in House 10", "Mars rules Houses 6 and 11", "Saturn aspects House 10"],
-    tensions: ["Exaltation gives Mars capacity", "Sixth-house ownership and Saturn add conflict, work and consequence"],
+    placements: ["Aries Lagna; Mars exalted in House 10", "Mars rules Houses 1 and 8", "Saturn aspects House 10"],
+    tensions: ["Exaltation gives Mars capacity", "Eighth-house ownership and Saturn add change, pressure and consequence"],
     prompts: ["Separate strength from agenda.", "What could be constructive and strained expressions?", "What evidence would distinguish leadership from chronic conflict?"],
-    evidence: [{ direction: "supports", statement: "Exalted Mars can organise decisive public action." }, { direction: "modifies", statement: "Sixth-house rulership channels action through problems, competition and service." }, { direction: "contradicts", statement: "Exaltation does not support the claim that career must be easy or universally admired." }],
+    evidence: [{ direction: "supports", statement: "Exalted Mars can organise decisive public action." }, { direction: "modifies", statement: "Eighth-house rulership connects action with change, vulnerability and shared resources." }, { direction: "contradicts", statement: "Exaltation does not support the claim that career must be easy or universally admired." }],
     modelSynthesis: "The chart supports high operational capacity, especially in contested or technical environments. Durable success may depend on proportionate force, delegation and conflict boundaries.", timingCaution: "Career events require active Mars/lordship periods and relevant transits; avoid promising promotion or litigation outcomes."
   },
   {

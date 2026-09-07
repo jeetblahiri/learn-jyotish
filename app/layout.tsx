@@ -6,8 +6,8 @@ const sans = DM_Sans({ variable: "--font-sans", subsets: ["latin"] });
 const serif = Newsreader({ variable: "--font-serif", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Drishti — Jyotish, made visible",
-  description: "A transparent, interactive Jyotish learning laboratory with North Indian charts, nakshatras, vargas, Vimshottari timing, transits, evidence trails, cases, practice, and a private reasoning notebook.",
+  title: "Drishti — The celestial Jyotiṣa laboratory",
+  description: "An interactive Jyotiṣa observatory: explore the celestial sky, manipulate charts, trace every calculation, test hypotheses and keep a private research notebook.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

@@ -1,0 +1,129 @@
+{
+  "reference": "Swiss Ephemeris C library by Astrodienst",
+  "version": "2.10.03",
+  "source": "https://github.com/aloistr/swisseph",
+  "method": "swe_calc_ut with SEFLG_MOSEPH (4); geocentric apparent tropical ecliptic longitude; swe_houses_ex tropical ascendant",
+  "limits": "Finite regression sample only. Moshier mode, not JPL file mode. Does not validate our approximate ayanamsha or establish global accuracy.",
+  "samples": [
+    {
+      "date": "2000-01-01T12:00:00Z",
+      "latitude": 0,
+      "longitude": 0,
+      "tropical": {
+        "Sun": 280.36891967534325,
+        "Moon": 223.3237754384098,
+        "Mercury": 271.88927500748747,
+        "Venus": 241.5657983261686,
+        "Mars": 327.96331331852025,
+        "Jupiter": 25.253030309419174,
+        "Saturn": 40.395638956006586
+      },
+      "tropicalAscendant": 11.373899604604901
+    },
+    {
+      "date": "2000-01-01T12:00:00Z",
+      "latitude": 22.5726,
+      "longitude": 88.3639,
+      "tropical": {
+        "Sun": 280.36891967534325,
+        "Moon": 223.3237754384098,
+        "Mercury": 271.88927500748747,
+        "Venus": 241.5657983261686,
+        "Mars": 327.96331331852025,
+        "Jupiter": 25.253030309419174,
+        "Saturn": 40.395638956006586
+      },
+      "tropicalAscendant": 107.20791950824945
+    },
+    {
+      "date": "1992-07-14T05:02:00Z",
+      "latitude": 22.5726,
+      "longitude": 88.3639,
+      "tropical": {
+        "Sun": 112.00568652556943,
+        "Moon": 285.52902274788175,
+        "Mercury": 136.13318192806162,
+        "Venus": 120.4058812867205,
+        "Mars": 51.29631477731694,
+        "Jupiter": 161.8777609867955,
+        "Saturn": 316.85898789466887
+      },
+      "tropicalAscendant": 185.70791174468616
+    },
+    {
+      "date": "2026-09-07T12:00:00Z",
+      "latitude": 22.5726,
+      "longitude": 88.3639,
+      "tropical": {
+        "Sun": 164.89126905624775,
+        "Moon": 117.12604128946512,
+        "Mercury": 174.52139020269348,
+        "Venus": 208.06769656796894,
+        "Mars": 107.48558498468323,
+        "Jupiter": 135.05013546491068,
+        "Saturn": 13.290163815817492
+      },
+      "tropicalAscendant": 340.1807111168932
+    },
+    {
+      "date": "2024-04-08T18:00:00Z",
+      "latitude": 51.5072,
+      "longitude": -0.1276,
+      "tropical": {
+        "Sun": 19.386208076812036,
+        "Moon": 19.182674031845064,
+        "Mercury": 24.807093669193616,
+        "Venus": 4.427215750664187,
+        "Mars": 343.04017141319974,
+        "Jupiter": 49.042597435084865,
+        "Saturn": 344.45372112874185
+      },
+      "tropicalAscendant": 192.23312419609786
+    },
+    {
+      "date": "1980-06-21T03:15:00Z",
+      "latitude": -33.8688,
+      "longitude": 151.2093,
+      "tropical": {
+        "Sun": 89.89928901266029,
+        "Moon": 186.57799766944652,
+        "Mercury": 113.08261872391999,
+        "Venus": 80.8172100633815,
+        "Mars": 169.56373559739893,
+        "Jupiter": 154.55216585010137,
+        "Saturn": 170.93396340566494
+      },
+      "tropicalAscendant": 209.0838222584381
+    },
+    {
+      "date": "1950-01-01T00:00:00Z",
+      "latitude": 40.7128,
+      "longitude": -74.006,
+      "tropical": {
+        "Sun": 280.0048577475045,
+        "Moon": 61.41532976341255,
+        "Mercury": 299.4472827776136,
+        "Venus": 316.9794795179272,
+        "Mars": 182.21120165581576,
+        "Jupiter": 306.5053478869794,
+        "Saturn": 169.43743795044028
+      },
+      "tropicalAscendant": 129.69339953572677
+    },
+    {
+      "date": "1900-07-01T06:00:00Z",
+      "latitude": -33.9249,
+      "longitude": 18.4241,
+      "tropical": {
+        "Sun": 98.91603612659272,
+        "Moon": 147.62340467905875,
+        "Mercury": 124.67413504607607,
+        "Venus": 110.05218560125569,
+        "Mars": 62.738267152206255,
+        "Jupiter": 242.1700559644879,
+        "Saturn": 271.19529608929173
+      },
+      "tropicalAscendant": 99.73663205495777
+    }
+  ]
+}

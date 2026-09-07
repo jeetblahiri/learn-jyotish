@@ -93,6 +93,7 @@ export function calculateChart(input: ChartCalculationInput): JyotishChart {
   if (!Number.isFinite(input.latitude) || input.latitude < -90 || input.latitude > 90) throw new RangeError("Latitude must be between -90 and 90 degrees.");
   if (!Number.isFinite(input.longitude) || input.longitude < -180 || input.longitude > 180) throw new RangeError("Longitude must be between -180 and 180 degrees.");
   if (Number.isNaN(input.date.getTime())) throw new RangeError("A valid date is required.");
+  if (input.fixedAscendantSign !== undefined && (!Number.isInteger(input.fixedAscendantSign) || input.fixedAscendantSign < 0 || input.fixedAscendantSign > 11)) throw new RangeError("Fixed ascendant sign must be an integer from 0 to 11.");
   const settings = { ...DEFAULT_CALCULATION_SETTINGS, ...input.settings };
   const ayanamsha = ayanamshaDegrees(input.date, settings.ayanamsha);
   const ascendant = ascendantLongitude(input.date, input.latitude, input.longitude, ayanamsha);
@@ -116,6 +117,7 @@ export function calculateChart(input: ChartCalculationInput): JyotishChart {
     positionRecord("Ketu", rahuSidereal + 180, normalizeDegrees(rahuTropical + 180), nodeSpeed, ascendantSign),
   );
   const warnings = [{ code: "approximate-ayanamsha", message: AYANAMSHA_METADATA[settings.ayanamsha].note }];
+  if (Math.abs(input.latitude) >= 66) warnings.push({ code: "polar-ascendant", message: "At polar latitudes the rising-ecliptic geometry can be degenerate. This simplified ascendant model is not validated for polar chart interpretation." });
   if (settings.nodeMode === "true") warnings.push({ code: "true-node-fallback", message: "True-node calculation is not available in this engine; mean nodes are returned as an explicit fallback." });
   return {
     date: new Date(input.date), latitude: input.latitude, longitude: input.longitude,

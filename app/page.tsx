@@ -1,5 +1,2 @@
-import DrishtiApp from "@/components/app/DrishtiApp";
-
-export default function Home() {
-  return <DrishtiApp />;
-}
+import Laboratory from "@/components/laboratory/Laboratory";
+export default function Home() { return <Laboratory />; }

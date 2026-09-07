@@ -1,91 +1,129 @@
-# Drishti — Interactive Jyotish Learning Laboratory
+# Drishti — a celestial Jyotiṣa laboratory
 
-Drishti is an interactive web application for learning interpretive Vedic astrology through a small, explicit set of generative principles. It keeps astronomical calculations, inherited Jyotish rules, and interpretive hypotheses visibly separate so that learners can inspect how a conclusion was produced instead of memorising isolated statements.
+An observatory for learning through experiments: **observe → manipulate → hypothesize → test → compare → explain**. The foundation rebuild puts an interactive sky and an inspectable chart in the foreground. The existing course, calculation engine, timing tools and private notebook remain available.
 
-## What you can explore
+This is the foundation-first implementation of the project brief, with selected existing advanced capabilities connected to the new shell. It is not a claim that all six roadmap phases are finished.
 
-- Generate a natal chart from date, time, birthplace, coordinates, and historical IANA timezone data.
-- Work with canonical North Indian D1, D9, D10, and Chandra Lagna chart views.
-- Select planets, houses, signs, nakshatras, padas, lordships, dignities, dispositors, aspects, functional roles, and yoga candidates.
-- Compare natal promise with Vimshottari mahadasha/antardasha periods and up to 30 years of transits.
-- Rotate an interactive geocentric learning sphere with zodiac, ecliptic, equator, horizon, and nakshatra layers.
-- Build interpretations from supporting, modifying, and counter-evidence with visible rule provenance.
-- Follow a 12-module foundation course, structured learning paths, worked examples, ambiguous cases, and practice exercises.
-- Save charts, learning progress, and a reasoning notebook locally in the browser.
-- Export and import the private workspace as JSON or print a learning report.
+## Run
 
-## Learning model
-
-Drishti labels knowledge by type:
-
-1. **Astronomical fact** — a calculated position, separation, speed, or time interval.
-2. **Traditional rule** — an inherited Jyotish mapping such as lordship, dignity, or graha drishti.
-3. **Interpretive hypothesis** — a contextual reading that should be tested against supporting and contradictory evidence.
-
-The application is educational and intentionally non-deterministic. It does not present astrological interpretation as scientific fact or as a replacement for medical, legal, financial, or mental-health advice.
-
-## Run locally
-
-Requirements: Node.js `>=22.13.0` and npm.
+Node.js **22.13 or newer**, npm:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
-
-## Validation
+Open the Local URL printed by the server (normally `http://localhost:3000`; another port is chosen if occupied). No API key, account or database is needed for the laboratory.
 
 ```bash
+npm run typecheck
 npm run lint
 npm test
 ```
 
-`npm test` creates a production build and runs domain and rendered-accessibility tests.
+`npm test` creates the production Vinext build, runs domain regressions and checks server-rendered instrument controls. To run only domain tests: `npm run test:domain`.
 
-## GitHub Pages deployment
+For a production preview:
 
-Every push to `main` runs the GitHub Actions workflow in `.github/workflows/deploy-pages.yml`. It builds a static export with the `/learn-jyotish` base path and publishes it to GitHub Pages. The Vinext/Sites build remains unchanged for local development and the existing Sites deployment.
-
-The published address is [https://jeetblahiri.github.io/learn-jyotish/](https://jeetblahiri.github.io/learn-jyotish/).
-
-## Project structure
-
-```text
-app/                     Application entry point and global design tokens
-components/app/          Learning workspace, navigation, place search, notebook
-components/jyotish/      North Indian chart, evidence trail, geocentric sky
-lib/content/             Curriculum, profiles, cases, glossary, exercises, safety
-lib/jyotish/             Calculation, varga, rule, yoga, timing, transit, synthesis
-lib/places.ts            Searchable place catalogue and timezone conversion
-lib/workspace-storage.ts Local browser persistence and portable exports
-tests/                   Domain and server-rendered interface tests
+```bash
+npm run build
+npm start
 ```
 
-## Calculation scope and limitations
+The existing GitHub Pages export remains supported:
 
-The current engine is designed for transparent learning. It uses Astronomy Engine for planetary astronomy and exposes the sidereal conversion and interpretation pipeline in `lib/jyotish`.
+```bash
+GITHUB_ACTIONS=true npm run build:pages -- --webpack
+```
 
-- Lahiri, Raman, and KP ayanamsha choices are implemented as documented learning-grade approximations.
-- Mean nodes are supported; selecting true nodes produces an explicit fallback warning.
-- The place catalogue is extensive but offline, with custom coordinates and IANA timezones available for locations not listed.
-- Production use requiring Swiss Ephemeris parity should add a verified ephemeris service and regression fixtures before making precision claims.
+The Pages configuration uses `/learn-jyotish`. The existing deployment workflow is retained. A local rebuild does not publish changes automatically; an explicit deployment or push through the existing deployment workflow is a separate action.
 
-See [`lib/jyotish/README.md`](lib/jyotish/README.md) for the calculation contract and approximation boundaries.
+## What is implemented
 
-## Privacy
+### The observatory
 
-Birth data, saved charts, lesson progress, and notebook entries remain in browser `localStorage`. The application does not transmit them to an application database. Clearing browser site data removes the workspace unless it has been exported first.
+- Dark observatory shell, restrained celestial geometry, serif headings and shared design tokens.
+- A geocentric **WebGL instrument** with an accessible SVG interaction layer. Geometry is projected from 3D coordinates; it redraws on interaction rather than running an idle animation loop. If WebGL is unavailable, the SVG geometry remains usable.
+- Orbit and tilt by dragging or arrow keys, zoom with buttons or `+` / `−`, reset with Home.
+- **3D / 2D / Data** modes; selectable bodies; zodiac, nakṣatra and sphere layers; isolation and a sampled ±36-day astronomical trajectory.
+- Time scrubbing over ±180 days and explicit playback at hour/day/week steps; date, time, location, coordinates and approximate ayanamsha controls; a Now action.
+- A central planet inspector connected to the chart and relationship controls.
 
-## Technology
+### The chart and counterfactual engine
 
-- React 19 and Next-compatible Vinext runtime
-- TypeScript
-- Astronomy Engine
-- CSS Modules
-- Cloudflare-compatible Sites build
+- North Indian, South Indian, circular, spatial and tabular representations share one selected planet and scenario. The original North Indian renderer is preserved. Circular mode supports dragging planets; equivalent sign/degree/longitude inputs work with keyboard and touch.
+- Hypothetical Lagna, planetary longitude and retrograde edits. House assignments, nakṣatra/pāda, D9/D10, dispositors, dignities, aspects and candidate rules are recomputed from immutable source data. The lunar nodes remain 180° apart.
+- Side-by-side original/experiment charts with actual differences and optional unchanged properties. Changes elsewhere in the chart are separately inspectable.
+- **WHY** chains for longitude, whole-sign houses, the tenth lord, dignity, aspects, dispositors, nakṣatra/pāda, D9 and functional role. Empty houses can be inspected; their ownership remains meaningful.
+- Knowledge / computation / interpretation tabs and a visible compiler chain connecting input to calculations, rules, timing and synthesis.
+- Structured rules expose passed and failed conditions for Gajakesari angularity, Śaśa structure and selected Yogakāraka roles. They remain explicitly limited **structural candidates**, not complete judgments.
 
-## Responsible interpretation
+### Learning and research
 
-Use Drishti to learn how Jyotish reasoning is assembled, compare alternative expressions, and document uncertainty. Avoid fatalistic claims, guaranteed predictions, fear-based language, and decisions that remove a person's agency.
+- Five guided experiments, a calculation-and-reasoning gym, and the original twelve foundation modules and sixteen exercises.
+- Case hypotheses entered before revealing authored model syntheses. Existing cases are labelled illustrative rather than authenticated historical records. One inconsistent Mars lordship example was corrected.
+- A 27-mansion nakṣatra belt with “place Moon here” pāda actions and visible D1, D9 and birth-daśā consequences. Existing deity/symbol/śakti profiles retain their traditional/pedagogical status.
+- A D1/D9/D10 varga lens showing each mathematical segment and the construction convention.
+- Birth-time uncertainty: 21 samples in a configurable ±0–60 minute window, stable/unstable properties, Lagna/D9/D10 inspection and the first mahādaśā end range. These are samples, **not probabilities**.
+- A typed knowledge graph with ownership, relationship, dependency and chart-context edges; structured search over entities, aliases and definitions; prerequisite traversal.
+- A source catalogue distinguishes documented software/methods, unverified traditional conventions and classical texts awaiting verified editions. No Sanskrit verses, translations or verse citations are fabricated.
+- Device-local experiment notebooks preserve the original inputs, overrides, selected planet and hypothesis. Export/import uses a validated versioned JSON format.
+- The original chart archive, notebook, progress, glossary, synthesis and timing/transit tools remain accessible in the foundation library. The legacy workspace retains its own birth chart; it is not silently overwritten by a hypothetical experiment.
+
+### Accessibility and performance
+
+Keyboard-selectable charts, labelled controls, semantic tables, a skip link, native modal focus/escape behavior, reduced-motion CSS, mobile navigation, responsive workspaces and touch alternatives. Heavy secondary workspaces are lazy-loaded. Astronomy is memoized; uncertainty sampling is bounded; WebGL pixel ratio is capped at two. The laboratory requires no network requests for calculations or local notes.
+
+## Architecture
+
+```text
+app/                         Route, metadata, shared visual tokens
+components/laboratory/       Shell, celestial instrument, inspectors and experiments
+components/app/             Preserved course/workspaces, original notebook/place picker
+components/jyotish/         Preserved reusable chart and evidence renderers
+lib/jyotish/                Pure astronomy, chart, mapping, timing and synthesis engine
+lib/laboratory/             Immutable overrides, diffs, provenance, uncertainty, storage
+lib/knowledge/              Typed graph, prerequisites, source records, declarative rules
+lib/content/                Existing authored course, cases, exercises and terminology
+tests/                      Domain invariants, independent ephemeris fixture, SSR checks
+docs/                       Audit, architecture and extension instructions
+```
+
+The computational modules do not import React. Rules do not depend on lessons. The source catalogue is independently queryable. New views consume the same computed chart rather than maintaining separate copies of the calculations.
+
+See [the audit and architecture](docs/LABORATORY-ARCHITECTURE.md), [the extension guide](docs/EXTENDING-THE-LAB.md), and [the domain contract](lib/jyotish/README.md).
+
+Cloudflare runtime declarations in `worker-runtime.d.ts` are generated from the installed Wrangler runtime. `worker/bindings.d.ts` describes the optional original D1 binding. No D1 resource is enabled in the hosting manifest. If platform types need regeneration, first build, then run:
+
+```bash
+WRANGLER_LOG_PATH=.wrangler/wrangler.log npx wrangler types worker-runtime.d.ts --config dist/server/wrangler.json --include-env false
+```
+
+## Computational limits
+
+- Astronomy Engine computes tropical coordinates. The **Lahiri polynomial and Raman/KP offsets are educational approximations**. A small ephemeris regression set does not establish Swiss Ephemeris parity, universal accuracy or consultation-grade precision.
+- Mean nodes only. The original engine explicitly warns when true nodes are requested but unavailable.
+- Whole-sign houses only. Lagna uses a fixed obliquity approximation; polar latitudes carry a warning. Historical timezone ambiguity, nonexistent local times and inaccurate birth records need explicit handling. The new form rejects detected nonexistent local times; ambiguous repeated times should be entered as UTC.
+- The celestial instrument projects ecliptic **longitude**. It omits latitude, uses equal illustrative radii, and is not a local horizon sky map. Stars are decorative; aspect lines are traditional mappings, not physical rays.
+- Decimal display precision does not imply that the model is accurate to that precision. A hypothetical override is an experimental input, not an astronomical observation. Retrograde overrides flip the existing speed sign; they do not generate a physically consistent orbit.
+- D1, D9 and D10 use named teaching conventions. Other vargas are unavailable; fine vargas are not approximated by a generic multiplier.
+- Vimśottarī uses a 365.2425-day year. The inherited timing workspace supports mahā/antar periods. Pratyantar and alternate daśā systems are not implemented.
+- Rule checks are deliberately partial. Full combustion, strength, cancellation and lineage-specific variants are not comprehensively evaluated. Node dignity and aspects are contested.
+- The graph schema is extensible; the populated graph is foundational, not a comprehensive classical knowledge corpus. Search is structural/lexical, not an embedding-based semantic retrieval system.
+- Written reasoning is self-reviewed against authored rubrics. No AI, automatic essay grades, invented mastery percentages or source-verified historical outcomes are simulated.
+- Local browser storage is device-specific; export a backup. No cross-device account synchronization is implemented.
+
+## Remaining roadmap
+
+1. **Foundation refinement:** verified ephemeris service/fixtures across more epochs and locations, full celestial latitude/horizon geometry, East Indian chart layout and broader input reliability handling.
+2. **Learning engine:** competency records backed by demonstrated reasoning, adaptive recommendations, richer manipulative exercises and a complete ten-level assessment framework.
+3. **Advanced Jyotiṣa:** tested D2–D60 conventions, full yoga exceptions, avasthās, ṣaḍbala/bhāva bala, aṣṭakavarga and deeper timing overlays.
+4. **Separate traditions:** Jaimini kārakas/arūḍha/rāśi dṛṣṭi, Praśna, Muhūrta and Varṣaphala with separate source sets and calculation contracts.
+5. **Repository:** verified classical editions and translations, exact rule-to-verse provenance, disputed definitions, authenticated case charts/events and richer search.
+6. **AI:** a source-grounded Socratic tutor, reasoning evaluator and research assistant with explicit citation and uncertainty constraints.
+
+Unavailable systems are labelled **Coming soon** in the product.
+
+## Learning philosophy
+
+The learner operates an instrument, forms a hypothesis, changes a variable, inspects consequences and keeps a record. Calculated coordinates, traditional mappings and interpretive claims retain different epistemic labels. A good answer includes its derivation, counter-evidence and limits; memorization supports experimentation rather than replacing it.
