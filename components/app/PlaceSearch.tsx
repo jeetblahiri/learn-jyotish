@@ -4,7 +4,7 @@ import { useId, useMemo, useState } from "react";
 import { Place, searchPlaces } from "@/lib/places";
 import styles from "./workspace.module.css";
 
-export function PlaceSearch({ value, onChange }: { value?: Place; onChange: (place: Place) => void }) {
+export function PlaceSearch({ value, onChange, onQueryChange }: { value?: Place; onChange: (place: Place) => void; onQueryChange?: () => void }) {
   const id = useId();
   const [query, setQuery] = useState(value ? `${value.label}, ${value.country}` : "");
   const [open, setOpen] = useState(false);
@@ -25,6 +25,7 @@ export function PlaceSearch({ value, onChange }: { value?: Place; onChange: (pla
         onChange={(event) => {
           setQuery(event.target.value);
           setOpen(true);
+          onQueryChange?.();
         }}
         onKeyDown={(event) => {
           if (event.key === "Escape") setOpen(false);
@@ -54,7 +55,7 @@ export function PlaceSearch({ value, onChange }: { value?: Place; onChange: (pla
               <b>{place.label}</b>
               <span>{place.country} · {place.timeZone}</span>
             </button>
-          )) : <p>No local match. Use custom coordinates in Settings.</p>}
+          )) : <p>No local match. Enter custom coordinates in the chart settings.</p>}
         </div>
       )}
     </div>

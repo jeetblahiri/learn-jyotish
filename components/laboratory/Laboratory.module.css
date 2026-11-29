@@ -2842,3 +2842,19 @@
     font-size: 11px;
   }
 }
+
+.inputDetails summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: .85rem;
+}
+.inputDetails[open] summary { margin-bottom: 13px; }
+.dialog[data-learning="true"] {
+  background: var(--surface);
+  border-color: var(--line-strong);
+  box-shadow: 0 28px 100px #11291e55;
+}
+.dialog[data-learning="true"]::backdrop { background: #10271d75; }
+.dialog[data-learning="true"] .primary { background: var(--accent); color: white; }
+.dialog[data-learning="true"] .quietButton { color: var(--ink); }
+.learnHome { text-decoration: none; white-space: nowrap; }

@@ -1,2 +1,5 @@
-import Laboratory from "@/components/laboratory/Laboratory";
-export default function Home() { return <Laboratory />; }
+import LearningLab from "@/components/learning/LearningLab";
+
+export default function Home() {
+  return <LearningLab />;
+}

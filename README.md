@@ -1,8 +1,8 @@
-# Drishti — a celestial Jyotiṣa laboratory
+# Drishti — a chart-first Jyotish learning lab
 
-An observatory for learning through experiments: **observe → manipulate → hypothesize → test → compare → explain**. The foundation rebuild puts an interactive sky and an inspectable chart in the foreground. The existing course, calculation engine, timing tools and private notebook remain available.
+The home page teaches one chart-reading skill at a time on an interactive North Indian D1 chart. It starts with houses, rāśis and placements, then teaches planet aspects, sign aspects and directional natural relationships. The final lesson combines the house lord, occupants and incoming influences.
 
-This is the foundation-first implementation of the project brief, with selected existing advanced capabilities connected to the new shell. It is not a claim that all six roadmap phases are finished.
+**Learn** uses a consistent illustrative chart with six exercises, hints, explanations and device-local progress. **Explore chart** applies the same layers to either practice chart or to a birth chart calculated on the device. Planet aspects in the learning lab use the seven classical planets as sources. The sign-aspect layer follows [Bṛhat Parāśara Horā Śāstra, chapter 8](https://www.siva.sh/brihat-parashara-hora-shastra/8/). **Advanced lab** opens the observatory, experiments, timing tools, original course and notebook at `/advanced`.
 
 ## Run
 
@@ -21,7 +21,7 @@ npm run lint
 npm test
 ```
 
-`npm test` creates the production Vinext build, runs domain regressions and checks server-rendered instrument controls. To run only domain tests: `npm run test:domain`.
+`npm test` creates the production Vinext build, runs domain regressions and checks server-rendered controls for both workspaces. To run only domain tests: `npm run test:domain`.
 
 For a production preview:
 
@@ -79,6 +79,7 @@ Keyboard-selectable charts, labelled controls, semantic tables, a skip link, nat
 ```text
 app/                         Route, metadata, shared visual tokens
 components/laboratory/       Shell, celestial instrument, inspectors and experiments
+components/learning/         Guided lessons, interactive D1 chart and chart reading
 components/app/             Preserved course/workspaces, original notebook/place picker
 components/jyotish/         Preserved reusable chart and evidence renderers
 lib/jyotish/                Pure astronomy, chart, mapping, timing and synthesis engine

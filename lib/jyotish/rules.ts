@@ -14,6 +14,25 @@ export function housesRuled(chart: JyotishChart, planet: ClassicalPlanet): numbe
   return Array.from({ length: 12 }, (_, index) => index + 1).filter((house) => lordOfHouse(chart, house) === planet);
 }
 
+export function naturalRelationship(from: ClassicalPlanet, to: ClassicalPlanet) {
+  if (from === to) return "self";
+  if (NATURAL_FRIENDS[from].includes(to)) return "friend";
+  if (NATURAL_ENEMIES[from].includes(to)) return "enemy";
+  return "neutral";
+}
+
+export const SIGN_MODALITIES = ["movable", "fixed", "dual"] as const;
+
+/** Rāśi dṛṣṭi by modality, as described in Brihat Parashara Hora Shastra, ch. 8. */
+export function signAspectsFrom(sign: number): number[] {
+  const modality = sign % 3;
+  return SIGNS.flatMap((_, target) => {
+    if (modality === 2) return target !== sign && target % 3 === 2 ? [target] : [];
+    const adjacent = (sign + (modality === 0 ? 1 : 11)) % 12;
+    return target % 3 === 1 - modality && target !== adjacent ? [target] : [];
+  });
+}
+
 export interface DignityResult {
   label: "exalted" | "debilitated" | "moolatrikona" | "own-sign" | "friend-sign" | "enemy-sign" | "neutral-sign" | "tradition-dependent";
   signLord?: ClassicalPlanet;
@@ -33,8 +52,9 @@ export function dignityOf(position: PlanetPosition): DignityResult {
   if (EXALTATION_SIGNS[planet] === position.sign) return { label: "exalted", signLord, explanation: `${planet} is in its traditional exaltation sign; this describes access to its function, not a guaranteed favourable outcome.`, provenance: PARASHARI_PROVENANCE };
   if ((EXALTATION_SIGNS[planet] + 6) % 12 === position.sign) return { label: "debilitated", signLord, explanation: `${planet} is in its traditional debilitation sign; adaptation, support and cancellation conditions must be examined.`, provenance: PARASHARI_PROVENANCE };
   if (OWN_SIGNS[planet].includes(position.sign)) return { label: "own-sign", signLord, explanation: `${planet} is in a sign it rules and can use familiar methods.`, provenance: PARASHARI_PROVENANCE };
-  if (NATURAL_FRIENDS[planet].includes(signLord)) return { label: "friend-sign", signLord, explanation: `${planet} is in the sign of its natural friend ${signLord}. Temporary relationships are not included in this basic layer.`, provenance: PARASHARI_PROVENANCE };
-  if (NATURAL_ENEMIES[planet].includes(signLord)) return { label: "enemy-sign", signLord, explanation: `${planet} is in the sign of its natural enemy ${signLord}. This modifies ease of expression rather than deciding the result alone.`, provenance: PARASHARI_PROVENANCE };
+  const relationship = naturalRelationship(planet, signLord);
+  if (relationship === "friend") return { label: "friend-sign", signLord, explanation: `${planet} is in the sign of its natural friend ${signLord}. Temporary relationships are not included in this basic layer.`, provenance: PARASHARI_PROVENANCE };
+  if (relationship === "enemy") return { label: "enemy-sign", signLord, explanation: `${planet} is in the sign of its natural enemy ${signLord}. This modifies ease of expression rather than deciding the result alone.`, provenance: PARASHARI_PROVENANCE };
   return { label: "neutral-sign", signLord, explanation: `${planet} has a neutral natural relationship with sign lord ${signLord}; inspect dispositor condition and chart context.`, provenance: PARASHARI_PROVENANCE };
 }
 

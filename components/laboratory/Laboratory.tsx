@@ -767,6 +767,10 @@ export default function Laboratory() {
           <i /> OBSERVE. QUESTION. DISCOVER.
         </div>
         <div className={styles.topActions}>
+          <a className={`${styles.quietButton} ${styles.learnHome}`} href="../" aria-label="Back to chart lessons">
+            <Icon name="book" size={17} />
+            <span>Chart lessons</span>
+          </a>
           <button
             className={styles.quietButton}
             onClick={() => navigate("research")}

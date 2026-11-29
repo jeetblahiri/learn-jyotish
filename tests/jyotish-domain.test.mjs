@@ -16,6 +16,25 @@ execFileSync(join(process.cwd(), "node_modules", ".bin", "tsc"), [
 const require = createRequire(import.meta.url);
 const jyotish = require(join(output, "lib", "jyotish", "index.js"));
 
+test("sign aspects follow modality, skip adjacent signs and are reciprocal", () => {
+  assert.deepEqual(jyotish.signAspectsFrom(0), [4, 7, 10]);
+  assert.deepEqual(jyotish.signAspectsFrom(1), [3, 6, 9]);
+  assert.deepEqual(jyotish.signAspectsFrom(2), [5, 8, 11]);
+  assert.deepEqual(jyotish.signAspectsFrom(9), [1, 4, 7]);
+  for (let sign = 0; sign < 12; sign += 1) {
+    const targets = jyotish.signAspectsFrom(sign);
+    assert.equal(targets.length, 3);
+    assert.ok(targets.every((target) => jyotish.signAspectsFrom(target).includes(sign)));
+  }
+});
+
+test("natural relationship depends on the planet whose perspective is selected", () => {
+  assert.equal(jyotish.naturalRelationship("Moon", "Mercury"), "friend");
+  assert.equal(jyotish.naturalRelationship("Mercury", "Moon"), "enemy");
+  assert.equal(jyotish.naturalRelationship("Jupiter", "Saturn"), "neutral");
+  assert.equal(jyotish.naturalRelationship("Mars", "Mars"), "self");
+});
+
 test("nakshatra and pada boundaries are generative and deterministic", () => {
   assert.deepEqual(jyotish.nakshatraAt(0), {
     index: 0, name: "Ashwini", lord: "Ketu", pada: 1, degreeWithin: 0, fractionElapsed: 0,

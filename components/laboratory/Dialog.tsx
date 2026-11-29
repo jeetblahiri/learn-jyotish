@@ -7,11 +7,13 @@ export default function Dialog({
   onClose,
   children,
   wide = false,
+  learning = false,
 }: {
   title: string;
   onClose: () => void;
   children: ReactNode;
   wide?: boolean;
+  learning?: boolean;
 }) {
   const ref = useRef<HTMLDialogElement>(null),
     id = useId();
@@ -25,6 +27,7 @@ export default function Dialog({
     <dialog
       ref={ref}
       className={`${styles.dialog} ${wide ? styles.dialogWide : ""}`}
+      data-learning={learning || undefined}
       aria-labelledby={id}
       onCancel={onClose}
       onClick={(e) => {

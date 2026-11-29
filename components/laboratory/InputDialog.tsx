@@ -1,6 +1,6 @@
 "use client";
-import { useState, type FormEvent } from "react";
-import { findPlace, type Place } from "@/lib/places";
+import { useMemo, useState, type FormEvent } from "react";
+import { findPlace, places, type Place } from "@/lib/places";
 import {
   AYANAMSHA_METADATA,
   utcFromZonedParts,
@@ -10,27 +10,45 @@ import type { LabInput } from "@/lib/laboratory/storage";
 import { PlaceSearch } from "@/components/app/PlaceSearch";
 import Dialog from "./Dialog";
 import styles from "./Laboratory.module.css";
+
+function zonedFields(date: Date, timeZone: string) {
+  const formatter = new Intl.DateTimeFormat("en-CA", {
+    timeZone, year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23",
+  });
+  return Object.fromEntries(formatter.formatToParts(date).map((part) => [part.type, part.value]));
+}
+
 export default function InputDialog({
   input,
   onApply,
   onClose,
+  learning = false,
 }: {
   input: LabInput;
   onApply: (input: LabInput) => void;
   onClose: () => void;
+  learning?: boolean;
 }) {
-  const [date, setDate] = useState(input.date.slice(0, 10)),
-    [time, setTime] = useState(input.date.slice(11, 19)),
-    [zone, setZone] = useState("UTC"),
+  const initialPlace = learning
+    ? places.find((item) => item.latitude === input.latitude && item.longitude === input.longitude)
+    : findPlace("kolkata");
+  const initialZone = learning ? initialPlace?.timeZone ?? "UTC" : "UTC";
+  const initialParts = useMemo(() => zonedFields(new Date(input.date), initialZone), [input.date, initialZone]);
+  const [date, setDate] = useState(`${initialParts.year}-${initialParts.month}-${initialParts.day}`),
+    [time, setTime] = useState(`${initialParts.hour}:${initialParts.minute}:${initialParts.second}`),
+    [zone, setZone] = useState(initialZone),
     [latitude, setLatitude] = useState(String(input.latitude)),
     [longitude, setLongitude] = useState(String(input.longitude)),
-    [place, setPlace] = useState<Place>(findPlace("kolkata")!),
+    [place, setPlace] = useState<Place | undefined>(initialPlace),
     [label, setLabel] = useState(input.place),
     [ayanamsha, setAyanamsha] = useState(input.ayanamsha),
-    [error, setError] = useState("");
+    [error, setError] = useState(""),
+    [placePending, setPlacePending] = useState(false);
   const submit = (e: FormEvent) => {
     e.preventDefault();
     try {
+      if (placePending) throw new Error("Choose a matching birthplace or enter coordinates in Chart settings.");
       const lat = Number(latitude),
         lon = Number(longitude);
       if (
@@ -60,22 +78,14 @@ export default function InputDialog({
       );
       if (!Number.isFinite(utc.getTime()))
         throw new Error("Enter a valid date and time.");
-      const f = new Intl.DateTimeFormat("en-CA", {
-        timeZone: zone,
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-        hour: "2-digit",
-        minute: "2-digit",
-        hourCycle: "h23",
-      });
-      const parts = Object.fromEntries(
-        f.formatToParts(utc).map((p) => [p.type, p.value]),
-      );
+      const parts = zonedFields(utc, zone);
       if (
         Number(parts.hour) !== hour ||
         Number(parts.minute) !== minute ||
-        Number(parts.day) !== day
+        Number(parts.day) !== day ||
+        Number(parts.month) !== month ||
+        Number(parts.year) !== year ||
+        Number(parts.second) !== second
       )
         throw new Error(
           "This local time does not exist because of a clock change. Use an explicit UTC time.",
@@ -91,36 +101,8 @@ export default function InputDialog({
       setError(err instanceof Error ? err.message : "Please check the input.");
     }
   };
-  return (
-    <Dialog title="Choose your starting sky" onClose={onClose}>
-      <p className={styles.dialogIntro}>
-        Use birth data or choose an instant to observe. Changing the starting
-        sky begins a fresh experiment.
-      </p>
-      <form onSubmit={submit} className={styles.inputForm}>
-        <div className={styles.twoFields}>
-          <label>
-            Date
-            <input
-              required
-              type="date"
-              min="1600-01-01"
-              max="2400-12-31"
-              value={date}
-              onChange={(e) => setDate(e.target.value)}
-            />
-          </label>
-          <label>
-            Time
-            <input
-              required
-              type="time"
-              step="1"
-              value={time}
-              onChange={(e) => setTime(e.target.value)}
-            />
-          </label>
-        </div>
+  const settings = (
+    <div className={styles.inputForm}>
         <label>
           Time zone
           <input
@@ -130,22 +112,13 @@ export default function InputDialog({
             placeholder="UTC or Asia/Kolkata"
           />
         </label>
-        <PlaceSearch
-          value={place}
-          onChange={(p) => {
-            setPlace(p);
-            setLabel(`${p.label}, ${p.country}`);
-            setLatitude(String(p.latitude));
-            setLongitude(String(p.longitude));
-          }}
-        />
-        <button
+        {!learning && place && <button
           className={`${styles.button} ${styles.small}`}
           type="button"
           onClick={() => setZone(place.timeZone)}
         >
           Interpret these fields in {place.timeZone}
-        </button>
+        </button>}
         <div className={styles.twoFields}>
           <label>
             Latitude
@@ -159,6 +132,7 @@ export default function InputDialog({
               onChange={(e) => {
                 setLatitude(e.target.value);
                 setLabel("Custom coordinates");
+                setPlacePending(false);
               }}
             />
           </label>
@@ -174,6 +148,7 @@ export default function InputDialog({
               onChange={(e) => {
                 setLongitude(e.target.value);
                 setLabel("Custom coordinates");
+                setPlacePending(false);
               }}
             />
           </label>
@@ -191,10 +166,44 @@ export default function InputDialog({
             ))}
           </select>
         </label>
+    </div>
+  );
+  return (
+    <Dialog title={learning ? "Use your birth data" : "Choose your starting sky"} onClose={onClose} learning={learning}>
+      <p className={styles.dialogIntro}>
+        {learning
+          ? "Enter the local birth time and choose a birthplace to calculate your D1 chart."
+          : "Use birth data or choose an instant to observe. Changing the starting sky begins a fresh experiment."}
+      </p>
+      <form onSubmit={submit} className={styles.inputForm}>
+        <div className={styles.twoFields}>
+          <label>
+            {learning ? "Birth date" : "Date"}
+            <input required type="date" min="1600-01-01" max="2400-12-31" value={date} onChange={(e) => setDate(e.target.value)} />
+          </label>
+          <label>
+            {learning ? "Local birth time" : "Time"}
+            <input required type="time" step="1" value={time} onChange={(e) => setTime(e.target.value)} />
+          </label>
+        </div>
+        <PlaceSearch
+          value={place}
+          onQueryChange={learning ? () => setPlacePending(true) : undefined}
+          onChange={(p) => {
+            setPlace(p);
+            setLabel(`${p.label}, ${p.country}`);
+            setLatitude(String(p.latitude));
+            setLongitude(String(p.longitude));
+            setPlacePending(false);
+            if (learning) setZone(p.timeZone);
+          }}
+        />
+        {learning
+          ? <details className={styles.inputDetails}><summary>Chart settings · {zone}</summary>{settings}</details>
+          : settings}
         <p className={styles.finePrint}>
-          Birth data stays on this device. For repeated local times at a
-          daylight-saving transition, enter the known UTC instant. Whole-sign
-          houses and mean lunar nodes are used.
+          Birth data stays on this device. For repeated local times at a daylight-saving transition, enter the known UTC instant.
+          {!learning && " Whole-sign houses and mean lunar nodes are used."}
         </p>
         {error && (
           <p className={styles.error} role="alert">
@@ -202,7 +211,7 @@ export default function InputDialog({
           </p>
         )}
         <button className={`${styles.button} ${styles.primary}`} type="submit">
-          Build this universe →
+          {learning ? "Calculate chart" : "Build this universe →"}
         </button>
       </form>
     </Dialog>

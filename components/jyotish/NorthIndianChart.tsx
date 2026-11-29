@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import styles from "./NorthIndianChart.module.css";
+import { northIndianCells } from "./northIndianGeometry";
 
 export type ChartPlanet = {
   id: string;
@@ -45,10 +46,6 @@ type Point = readonly [number, number];
 
 // House 1 is always the upper central field; subsequent houses move counter-clockwise.
 const centres: Point[] = [[50,34],[25,13],[12,28],[24,50],[12,72],[25,87],[50,66],[75,87],[88,72],[76,50],[88,28],[75,13]];
-const hitAreas = [
-  "25,25 50,0 75,25 50,50", "0,0 50,0 25,25", "0,0 25,25 0,50", "0,50 25,25 50,50 25,75", "0,50 25,75 0,100", "0,100 25,75 50,100",
-  "25,75 50,50 75,75 50,100", "50,100 75,75 100,100", "75,75 100,50 100,100", "50,50 75,25 100,50 75,75", "75,25 100,0 100,50", "50,0 100,0 75,25",
-];
 const signNames = ["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"];
 const signShort = ["Ar","Ta","Ge","Cn","Le","Vi","Li","Sc","Sg","Cp","Aq","Pi"];
 
@@ -85,7 +82,7 @@ export function NorthIndianChart({
     <div className={styles.frame}>
       <svg className={styles.diagram} viewBox="0 0 100 100" role="group" aria-label={`${title}. House one is at the top and houses proceed counter-clockwise.`}>
         <path className={styles.grid} d="M0 0H100V100H0Z M50 0L100 50L50 100L0 50Z M0 0L100 100 M100 0L0 100" />
-        {hitAreas.map((points, index) => {
+        {northIndianCells.map((points, index) => {
           const house = index + 1;
           const sign = validSign(asc + index);
           const isSelected = selectedHouse === house || selectedSign === sign;
