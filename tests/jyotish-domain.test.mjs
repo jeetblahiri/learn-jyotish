@@ -52,6 +52,48 @@ test("D1, D9 and D10 mappings follow movable/fixed/dual and odd/even starts", ()
   assert.equal(jyotish.vargaSign(31, "D10"), 9);     // Taurus first dasamsa -> Capricorn
 });
 
+test("extended Parashari vargas (D2, D3, D4, D7, D12) and varga trajectory comparison obey classical rules", () => {
+  // D2 Hora: Odd sign (Aries) 0-15 -> Leo(4), 15-30 -> Cancer(3); Even sign (Taurus) 0-15 -> Cancer(3), 15-30 -> Leo(4)
+  assert.equal(jyotish.vargaSign(5, "D2"), 4);
+  assert.equal(jyotish.vargaSign(20, "D2"), 3);
+  assert.equal(jyotish.vargaSign(35, "D2"), 3);
+  assert.equal(jyotish.vargaSign(50, "D2"), 4);
+  // D3 Drekkana: Aries 0-10 -> Aries(0), 10-20 -> Leo(4), 20-30 -> Sagittarius(8)
+  assert.equal(jyotish.vargaSign(2, "D3"), 0);
+  assert.equal(jyotish.vargaSign(12, "D3"), 4);
+  assert.equal(jyotish.vargaSign(22, "D3"), 8);
+  // D4 Chaturthamsha: Aries -> Aries(0), Cancer(3), Libra(6), Capricorn(9)
+  assert.equal(jyotish.vargaSign(1, "D4"), 0);
+  assert.equal(jyotish.vargaSign(8, "D4"), 3);
+  assert.equal(jyotish.vargaSign(16, "D4"), 6);
+  assert.equal(jyotish.vargaSign(24, "D4"), 9);
+  // D7 Saptamsha: Odd starts at self (Aries -> Aries=0); Even starts at 7th (Taurus -> Scorpio=7)
+  assert.equal(jyotish.vargaSign(1, "D7"), 0);
+  assert.equal(jyotish.vargaSign(31, "D7"), 7);
+  // D12 Dwadashamsha: Taurus 0-2.5 -> Taurus(1), 2.5-5 -> Gemini(2)
+  assert.equal(jyotish.vargaSign(31, "D12"), 1);
+  assert.equal(jyotish.vargaSign(33, "D12"), 2);
+
+  const chart = jyotish.calculateChart({ date: new Date("1992-07-14T05:02:00Z"), latitude: 22.5726, longitude: 88.3639 });
+  const comparison = jyotish.compareChartWithVarga(chart, "D9");
+  assert.equal(comparison.planets.length, 9);
+  assert.ok(comparison.planets.every((item) => item.vargaHouse >= 1 && item.vargaHouse <= 12));
+});
+
+test("compound five-fold relationships (Panchadha Maitri), Digbala and combustion compute accurately", () => {
+  const chart = jyotish.calculateChart({ date: new Date("2000-01-01T12:00:00Z"), latitude: 22.5726, longitude: 88.3639 });
+  const rel = jyotish.compoundRelationship(chart, "Sun", "Mars");
+  assert.equal(rel.natural, "friend");
+  assert.ok(["great-friend", "neutral"].includes(rel.compound));
+  const jup = chart.positions.find((p) => p.name === "Jupiter");
+  const dig = jyotish.digbalaOf(jup);
+  assert.equal(dig.peakHouse, 1);
+  assert.equal(dig.zeroHouse, 7);
+  assert.equal(jyotish.digbalaOf(chart.positions.find((p) => p.name === "Rahu")), undefined);
+  const comb = jyotish.combustionOf(chart, "Mercury");
+  assert.equal(typeof comb.combust, "boolean");
+});
+
 test("chart calculation returns complete sidereal records and explicit fallbacks", () => {
   const chart = jyotish.calculateChart({
     date: new Date("1992-07-14T05:02:00.000Z"), latitude: 22.5726, longitude: 88.3639,

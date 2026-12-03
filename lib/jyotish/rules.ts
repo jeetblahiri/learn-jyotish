@@ -21,6 +21,148 @@ export function naturalRelationship(from: ClassicalPlanet, to: ClassicalPlanet) 
   return "neutral";
 }
 
+/** Temporary (Tatkalika) friendship: planets in 2, 3, 4, 10, 11, 12 signs from `from` are temporary friends. */
+export function temporaryRelationship(
+  chart: JyotishChart,
+  from: ClassicalPlanet,
+  to: ClassicalPlanet,
+): "self" | "friend" | "enemy" {
+  if (from === to) return "self";
+  const a = chart.positions.find((item) => item.name === from)!;
+  const b = chart.positions.find((item) => item.name === to)!;
+  const relativeSignCount = ((b.sign - a.sign + 12) % 12) + 1;
+  return [2, 3, 4, 10, 11, 12].includes(relativeSignCount) ? "friend" : "enemy";
+}
+
+export type CompoundRelationship =
+  | "self"
+  | "great-friend"
+  | "friend"
+  | "neutral"
+  | "enemy"
+  | "great-enemy";
+
+/** Five-fold (Pañcadhā) relationship combining natural (+1/0/-1) and temporary (+1/-1) relationship. */
+export function compoundRelationship(
+  chart: JyotishChart,
+  from: ClassicalPlanet,
+  to: ClassicalPlanet,
+): {
+  natural: "self" | "friend" | "neutral" | "enemy";
+  temporary: "self" | "friend" | "enemy";
+  compound: CompoundRelationship;
+  relativeHouse: number;
+} {
+  const a = chart.positions.find((item) => item.name === from)!;
+  const b = chart.positions.find((item) => item.name === to)!;
+  const relativeHouse = ((b.sign - a.sign + 12) % 12) + 1;
+  if (from === to) {
+    return { natural: "self", temporary: "self", compound: "self", relativeHouse: 1 };
+  }
+  const natural = naturalRelationship(from, to);
+  const temporary = temporaryRelationship(chart, from, to);
+  const natScore = natural === "friend" ? 1 : natural === "enemy" ? -1 : 0;
+  const tempScore = temporary === "friend" ? 1 : -1;
+  const total = natScore + tempScore;
+  const compound: CompoundRelationship =
+    total >= 2
+      ? "great-friend"
+      : total === 1
+        ? "friend"
+        : total === 0
+          ? "neutral"
+          : total === -1
+            ? "enemy"
+            : "great-enemy";
+  return { natural, temporary, compound, relativeHouse };
+}
+
+export const DIGBALA_HOUSES: Record<ClassicalPlanet, number> = {
+  Jupiter: 1,
+  Mercury: 1,
+  Moon: 4,
+  Venus: 4,
+  Saturn: 7,
+  Sun: 10,
+  Mars: 10,
+};
+
+export interface DigbalaResult {
+  peakHouse: number;
+  zeroHouse: number;
+  houseDistance: number;
+  status: "digbali" | "strong" | "moderate" | "nisphala";
+  directionName: string;
+  explanation: string;
+}
+
+export function digbalaOf(position: PlanetPosition): DigbalaResult | undefined {
+  if (position.name === "Rahu" || position.name === "Ketu") return undefined;
+  const peakHouse = DIGBALA_HOUSES[position.name];
+  const zeroHouse = ((peakHouse + 5) % 12) + 1;
+  const rawDiff = Math.abs(position.house - peakHouse);
+  const houseDistance = Math.min(rawDiff, 12 - rawDiff);
+  const directionName =
+    peakHouse === 1
+      ? "East (Rising Horizon · H1)"
+      : peakHouse === 10
+        ? "South (Zenith / Midday · H10)"
+        : peakHouse === 7
+          ? "West (Setting Horizon · H7)"
+          : "North (Nadir / Midnight · H4)";
+  const status: DigbalaResult["status"] =
+    houseDistance === 0
+      ? "digbali"
+      : houseDistance <= 2
+        ? "strong"
+        : houseDistance >= 6
+          ? "nisphala"
+          : "moderate";
+  return {
+    peakHouse,
+    zeroHouse,
+    houseDistance,
+    status,
+    directionName,
+    explanation: `${position.name} gains directional strength (Digbala) in H${peakHouse} (${directionName}) and loses it opposite in H${zeroHouse}. Currently in H${position.house}.`,
+  };
+}
+
+export interface CombustionResult {
+  combust: boolean;
+  orbLimit: number;
+  separation: number;
+  note: string;
+}
+
+export function combustionOf(chart: JyotishChart, planet: PlanetName): CombustionResult | undefined {
+  if (planet === "Sun" || planet === "Rahu" || planet === "Ketu") return undefined;
+  const sun = chart.positions.find((item) => item.name === "Sun")!;
+  const target = chart.positions.find((item) => item.name === planet)!;
+  const separation = Math.abs(signedAngularDelta(target.longitude, sun.longitude));
+  const orbLimit =
+    planet === "Moon"
+      ? 12
+      : planet === "Mars"
+        ? 17
+        : planet === "Mercury"
+          ? target.retrograde ? 12 : 14
+          : planet === "Jupiter"
+            ? 11
+            : planet === "Venus"
+              ? target.retrograde ? 8 : 10
+              : 15; // Saturn
+  const combust = separation <= orbLimit;
+  return {
+    combust,
+    orbLimit,
+    separation,
+    note: combust
+      ? `${planet} is ${separation.toFixed(1)}° from the Sun (within traditional ${orbLimit}° combustion orb): outer visibility may feel absorbed by solar themes, requiring inward poise.`
+      : `${planet} is ${separation.toFixed(1)}° from the Sun (outside ${orbLimit}° combustion orb).`,
+  };
+}
+
 export const SIGN_MODALITIES = ["movable", "fixed", "dual"] as const;
 
 /** Rāśi dṛṣṭi by modality, as described in Brihat Parashara Hora Shastra, ch. 8. */

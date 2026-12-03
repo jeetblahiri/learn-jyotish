@@ -7,7 +7,7 @@ export type SignIndex = number;
 export type HouseNumber = number;
 export type AyanamshaId = "lahiri" | "raman-approx" | "kp-approx";
 export type NodeMode = "mean" | "true";
-export type VargaId = "D1" | "D9" | "D10";
+export type VargaId = "D1" | "D2" | "D3" | "D4" | "D7" | "D9" | "D10" | "D12";
 export type ProvenanceKind = "astronomical" | "traditional-rule" | "interpretive-hypothesis";
 
 export interface CalculationSettings {

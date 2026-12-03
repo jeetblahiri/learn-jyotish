@@ -3,6 +3,8 @@ import { useMemo, useState } from "react";
 import {
   NAKSHATRAS,
   SIGNS,
+  SUPPORTED_VARGAS,
+  VARGA_METADATA,
   VIMSHOTTARI_SEQUENCE,
   VIMSHOTTARI_YEARS,
   vargaSign,
@@ -264,7 +266,7 @@ export function VargaPanel({
 }) {
   const [varga, setVarga] = useState<VargaId>("D9");
   const p = chart.positions.find((p) => p.name === selected)!;
-  const divisions = varga === "D1" ? 1 : varga === "D9" ? 9 : 10;
+  const divisions = VARGA_METADATA[varga].divisions;
   const width = 30 / divisions;
   const division = Math.min(divisions - 1, Math.floor(p.degree / width + 1e-12));
   return (
@@ -277,7 +279,7 @@ export function VargaPanel({
           <h2>One longitude. Different resolutions.</h2>
         </div>
         <div className={styles.segmented}>
-          {(["D1", "D9", "D10"] as VargaId[]).map((v) => (
+          {SUPPORTED_VARGAS.map((v) => (
             <button
               key={v}
               aria-pressed={v === varga}

@@ -12,20 +12,23 @@ async function render(path = "/") {
     { waitUntil() {}, passThroughOnException() {} },
   );
 }
-test("the home page opens on the guided D1 chart with a chart-based exercise", async () => {
+test("the home page opens on the unified First-Principles Vedic Jyotish Academy with interactive modules, dojo, studio and codex", async () => {
   const response = await render();
   assert.equal(response.status, 200);
   const html = await response.text();
-  assert.match(html, /<title>Drishti — Learn Jyotish through the chart<\/title>/i);
-  assert.match(html, /Learning path/);
-  assert.match(html, /Find your bearings/);
-  assert.match(html, /Select the house directly opposite the Lagna/);
-  assert.match(html, /aria-label="Select House 7, Libra"/);
-  assert.match(html, /aria-label="Select Mars, House 10, Capricorn"/);
-  assert.match(html, /aria-label="Chart layer"/);
-  assert.match(html, /Planet aspects/);
-  assert.match(html, /Sign aspects/);
+  assert.match(html, /<title>Drishti — First-Principles Vedic Jyotish Academy<\/title>/i);
+  assert.match(html, /8-Chapter Mastery Path/);
+  assert.match(html, /1\. Mastery Path/);
+  assert.match(html, /2\. Practice Dojo/);
+  assert.match(html, /3\. Chart &amp; Varga Studio/);
+  assert.match(html, /4\. Visual Codex/);
+  assert.match(html, /Zero-Memorization Principle/);
+  assert.match(html, /Select House 7, Libra/);
+  assert.match(html, /Select Mars, House 10, Capricorn/);
+  assert.match(html, /Planet Aspects/);
+  assert.match(html, /Sign Aspects/);
   assert.match(html, /href="\.\/advanced\/"/);
+  assert.doesNotMatch(html, /NaN°|undefined°|Invalid Date/);
 });
 test("server-renders the celestial laboratory and calculated instrument", async () => {
   const response = await render("/advanced");

@@ -6,8 +6,9 @@ const sans = DM_Sans({ variable: "--font-sans", subsets: ["latin"] });
 const serif = Newsreader({ variable: "--font-serif", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Drishti — Learn Jyotish through the chart",
-  description: "Learn to read a Jyotish chart through six guided lessons and interactive layers for houses, signs, planet aspects and natural relationships.",
+  title: "Drishti — First-Principles Vedic Jyotish Academy",
+  description:
+    "Master Vedic Jyotish without rote memorization: interactive Lagna & Bhāva geometry, Solar-Lunar orbital lordships, planetary & sign aspects, Yogakāraka logic, stereo D1–D12 divisional chart reading, and an unlimited procedural Practice Dojo.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

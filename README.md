@@ -1,8 +1,23 @@
-# Drishti — a chart-first Jyotish learning lab
+# Drishti — First-Principles Vedic Jyotish Academy
 
-The home page teaches one chart-reading skill at a time on an interactive North Indian D1 chart. It starts with houses, rāśis and placements, then teaches planet aspects, sign aspects and directional natural relationships. The final lesson combines the house lord, occupants and incoming influences.
+Drishti consolidates Vedic Jyotish into **one unified, zero-memorization learning platform** so learners develop expert chart-reading fluency by understanding underlying astronomical and geometric laws rather than memorizing disconnected tables.
 
-**Learn** uses a consistent illustrative chart with six exercises, hints, explanations and device-local progress. **Explore chart** applies the same layers to either practice chart or to a birth chart calculated on the device. Planet aspects in the learning lab use the seven classical planets as sources. The sign-aspect layer follows [Bṛhat Parāśara Horā Śāstra, chapter 8](https://www.siva.sh/brihat-parashara-hora-shastra/8/). **Advanced lab** opens the observatory, experiments, timing tools, original course and notebook at `/advanced`.
+### Four Consolidated Workspaces at `/`
+
+1. **8-Chapter Mastery Path** — Progressive, interactive curriculum with **8 visual first-principles widgets** and **24 hands-on chart checkpoints**:
+   - *Lagna & 12 Bhāvas* (Kendras, Trikoṇas, Puruṣārtha triangles, Upachayas, Dusthānas & Bhāvāt Bhāvam)
+   - *Rāśis & Natural Lordship* (Solar–Lunar Orbital Mirror Wheel + 4 Elements × 3 Modalities Sign Synthesizer)
+   - *Grahas, Dignity, Digbala & Pañcadhā Maitrī* (180° Exaltation–Debilitation axes, 4-direction sky compass, and `+1/0/−1` 5-fold compound relationships)
+   - *Functional Lordship, Yogakāraka & Dispositors* (Live 12-Lagna functional matrix, Parivartana & dispositor chains)
+   - *Planetary & Sign Aspects* (Graha Dṛṣṭi with inclusive step-counting badges `1–12` + BPHS Ch. 8 Rāśi Dṛṣṭi modality symmetry)
+   - *Divisional Charts (Vargas D1, D2, D3, D4, D7, D9, D10, D12)* (Interactive 30° Varga Slicer, Element-Seed D9 law, Vargottama & Tree-vs-Fruit reading protocol)
+   - *Nakṣatras, Structural Yogas & Timing* (The `27 × 4 = 12 × 9 = 108` Pāda–Navāṃśa bridge, Vimśottarī Daśā & Mahāpuruṣa/Rāja/Dhana yogas)
+   - *6-Step Master Synthesis Protocol* (Whole-chart convergence across Lagna, Lordship, Aspects, Vargas & Daśā)
+2. **Procedural Practice Dojo** — Unlimited dynamically generated chart puzzles across 8 skill tracks (plus Smart Adaptive Mix), supporting both North and South Indian layouts, streak & per-track accuracy tracking, and one-click **Derive Visually** geometric proofs.
+3. **Chart & Divisional Varga Studio** — Calculate real birth charts or explore 6 teaching charts in a stereo **D1 + Companion Varga (D2/D3/D4/D7/D9/D10/D12)** workbench with What-If sliders, Planet-by-Planet Tree & Fruit trajectory diagnostics, Guided Life-Domain Synthesis, Yoga detection, and Vimśottarī Mahādaśā timelines.
+4. **Visual Jyotish Codex** — Searchable reference atlas uniting all 9 Grahas, 12 Rāśis, 12 Bhāvas, 8 Vargas, 27 Nakṣatras, and Sanskrit Glossary in one place.
+
+**3D Observatory (`/advanced`)** preserves the WebGL geocentric celestial sphere, time-uncertainty sampler, and counterfactual compiler tools.
 
 ## Run
 

@@ -1,5 +1,5 @@
-import LearningLab from "@/components/learning/LearningLab";
+import JyotishAcademy from "@/components/academy/JyotishAcademy";
 
 export default function Home() {
-  return <LearningLab />;
+  return <JyotishAcademy />;
 }
